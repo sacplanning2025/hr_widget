@@ -68,6 +68,13 @@
         { "name": "json", "type": "string" }
       ]
     },
+    "setCustomerOptionsChunk": {
+  "parameters": [
+    { "name": "json", "type": "string" },
+    { "name": "reset", "type": "boolean" },
+    { "name": "isLast", "type": "boolean" }
+  ]
+},
     "getLastEvent": { "returnType": "string" }
   },
   "events": {
