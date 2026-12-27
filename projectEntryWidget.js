@@ -808,7 +808,7 @@
       this._activeDropdownSelectedKey = "";
 
       this._filteredDropdownOptions = [];
-      this._dropdownBatchSize = 100;
+      this._dropdownBatchSize = 500;
       this._dropdownRenderedCount = 0;
       this._dropdownSearchTimer = null;
       this._dropdownListMoreEl = null;
@@ -2308,6 +2308,23 @@
       this._customerOptions = this._parseOptions(json);
       this._refreshTable();
     }
+
+setCustomerOptionsChunk(json, reset, isLast) {
+
+    if (reset === true) {
+        this._customerOptions = [];
+    }
+
+    var chunkOptions = this._parseOptions(json);
+
+    for (var i = 0; i < chunkOptions.length; i++) {
+        this._customerOptions.push(chunkOptions[i]);
+    }
+
+    if (isLast === true) {
+        this._refreshTable();
+    }
+}
 
     setRowFieldOptions(rowIndex, fieldName, json) {
       var index = parseInt(rowIndex, 10);
